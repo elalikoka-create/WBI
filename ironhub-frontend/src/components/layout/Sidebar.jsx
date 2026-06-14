@@ -16,6 +16,7 @@ const adminLinks = [
   { to: '/admin/payments',  icon: '💳', label: 'Paiements'   },
   { to: '/admin/attendance',icon: '📡', label: 'Présence IoT'},
   { to: '/admin/analytics', icon: '📈', label: 'Analytiques' },
+  { to: '/admin/location',  icon: '📍', label: 'Localisation'  },
 ]
 
 export default function Sidebar() {
@@ -32,7 +33,7 @@ export default function Sidebar() {
             🏋️
           </div>
           <div>
-            <div className="text-slate-900 font-bold text-base tracking-tight">IronHub</div>
+            <div className="text-slate-800 font-bold text-base tracking-tight">IronHub</div>
             <div className="text-slate-400 text-[10px] font-semibold uppercase tracking-wider">Gym SaaS</div>
           </div>
         </div>
@@ -52,7 +53,7 @@ export default function Sidebar() {
               `flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all duration-200
               ${isActive
                 ? 'bg-emerald-500 text-white shadow-sm shadow-emerald-200/50 scale-[1.02]'
-                : 'text-slate-500 hover:bg-slate-50 hover:text-slate-950'}`
+                : 'text-slate-500 hover:bg-slate-50 hover:text-emerald-900'}`
             }>
             <span className="text-base">{link.icon}</span>
             <span>{link.label}</span>
@@ -67,7 +68,7 @@ export default function Sidebar() {
             {user?.name?.charAt(0).toUpperCase()}
           </div>
           <div className="min-w-0">
-            <div className="text-slate-900 text-xs font-semibold truncate leading-tight">{user?.name}</div>
+            <div className="text-slate-800 text-xs font-semibold truncate leading-tight">{user?.name}</div>
             <div className="text-slate-400 text-[10px] font-bold uppercase tracking-wider capitalize mt-0.5">{user?.role}</div>
           </div>
         </div>

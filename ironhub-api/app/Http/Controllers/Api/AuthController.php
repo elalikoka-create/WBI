@@ -10,14 +10,17 @@ use Tymon\JWTAuth\Facades\JWTAuth;
 class AuthController extends Controller {
     public function register(Request $request) {
         $request->validate([
-            'name'     => 'required|string|max:255',
+            'nom'      => 'required|string|max:255',
+            'prenom'   => 'required|string|max:255',
             'email'    => 'required|email|unique:users',
-            'password' => 'required|min:6',
+            'password' => 'required|min:6|confirmed',
             'phone'    => 'nullable|string',
         ]);
 
+        $name = $request->nom . ' ' . $request->prenom;
+
         $user = User::create([
-            'name'     => $request->name,
+            'name'     => $name,
             'email'    => $request->email,
             'password' => Hash::make($request->password),
             'phone'    => $request->phone,

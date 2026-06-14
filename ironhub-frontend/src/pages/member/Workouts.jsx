@@ -2,12 +2,7 @@ import { useState, useEffect } from 'react'
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts'
 import toast from 'react-hot-toast'
 
-const DEFAULT_WORKOUTS = [
-  { id: 1, date: '2026-05-20', name: 'Pecs & Triceps Force', duration: 60, kcal: 520, intensity: 'high' },
-  { id: 2, date: '2026-05-21', name: 'Lendemain Leg Day', duration: 75, kcal: 640, intensity: 'high' },
-  { id: 3, date: '2026-05-23', name: 'Course Extérieure Cardio', duration: 45, kcal: 380, intensity: 'moderate' },
-  { id: 4, date: '2026-05-24', name: 'Abdos & Core Yoga', duration: 30, kcal: 180, intensity: 'low' },
-]
+const DEFAULT_WORKOUTS = []
 
 export default function Workouts() {
   const [workouts, setWorkouts] = useState(() => {

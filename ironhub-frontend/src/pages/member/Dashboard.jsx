@@ -4,13 +4,13 @@ import api from '../../api/axios'
 import useAuthStore from '../../store/authStore'
 
 const weeklyActivityData = [
-  { name: 'Lun', minutes: 45, kcal: 380 },
-  { name: 'Mar', minutes: 60, kcal: 510 },
-  { name: 'Mer', minutes: 0,   kcal: 0   },
-  { name: 'Jeu', minutes: 75, kcal: 640 },
-  { name: 'Ven', minutes: 50, kcal: 420 },
-  { name: 'Sam', minutes: 90, kcal: 780 },
-  { name: 'Dim', minutes: 30, kcal: 250 },
+  { name: 'Lun', minutes: 0, kcal: 0 },
+  { name: 'Mar', minutes: 0, kcal: 0 },
+  { name: 'Mer', minutes: 0, kcal: 0 },
+  { name: 'Jeu', minutes: 0, kcal: 0 },
+  { name: 'Ven', minutes: 0, kcal: 0 },
+  { name: 'Sam', minutes: 0, kcal: 0 },
+  { name: 'Dim', minutes: 0, kcal: 0 },
 ]
 
 export default function MemberDashboard() {
@@ -104,10 +104,10 @@ export default function MemberDashboard() {
           {/* Stats Cards */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
             {[
-              { label: 'Calories',     value: '1,850 kcal', target: 'sur 2,400', progress: 77,  icon: '🔥', color: 'text-orange-500' },
-              { label: 'Protéines',    value: '120g',       target: 'sur 165g',  progress: 72,  icon: '🥩', color: 'text-emerald-500' },
-              { label: 'Entraînements',value: `${activeWorkoutsCount} / 7`, target: 'cette semaine', progress: Math.round((activeWorkoutsCount/7)*100), icon: '⚡', color: 'text-yellow-500' },
-              { label: 'Poids Actuel', value: '75.2 kg',    target: '-1.8 kg ce mois', progress: 90, icon: '⚖️', color: 'text-indigo-500' },
+              { label: 'Calories',     value: '0 kcal', target: 'sur 2,400', progress: 0,  icon: '🔥', color: 'text-orange-500' },
+              { label: 'Protéines',    value: '0g',       target: 'sur 165g',  progress: 0,  icon: '🥩', color: 'text-emerald-500' },
+              { label: 'Entraînements',value: `${activeWorkoutsCount} / 7`, target: 'cette semaine', progress: Math.round((activeWorkoutsCount/7)*100) || 0, icon: '⚡', color: 'text-yellow-500' },
+              { label: 'Poids Actuel', value: '-- kg',    target: '-0 kg ce mois', progress: 0, icon: '⚖️', color: 'text-indigo-500' },
             ].map((s) => (
               <div key={s.label} className="bg-white border border-slate-100 rounded-2xl p-4 shadow-sm shadow-slate-100/50 hover:shadow-md transition-all">
                 <div className="flex justify-between items-center mb-2">
@@ -227,9 +227,9 @@ export default function MemberDashboard() {
             <h3 className="text-slate-900 font-black text-sm tracking-tight">Objectif Journalier</h3>
             <div className="space-y-3">
               {[
-                { name: 'Lipides', value: '45g / 65g', pct: 69, color: 'bg-amber-400' },
-                { name: 'Glucides', value: '180g / 280g', pct: 64, color: 'bg-blue-400' },
-                { name: 'Fibres', value: '25g / 35g', pct: 71, color: 'bg-purple-400' },
+                { name: 'Lipides', value: '0g / 65g', pct: 0, color: 'bg-amber-400' },
+                { name: 'Glucides', value: '0g / 280g', pct: 0, color: 'bg-blue-400' },
+                { name: 'Fibres', value: '0g / 35g', pct: 0, color: 'bg-purple-400' },
               ].map((item) => (
                 <div key={item.name} className="space-y-1">
                   <div className="flex justify-between text-xs">

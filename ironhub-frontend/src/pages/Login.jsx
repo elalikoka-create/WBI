@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, Link } from 'react-router-dom'
 import useAuthStore from '../store/authStore'
 import toast from 'react-hot-toast'
 
@@ -97,6 +97,15 @@ export default function Login() {
               {loading ? 'Connexion en cours...' : 'Se connecter'}
             </button>
           </form>
+
+          <div className="mt-4 flex flex-col items-center space-y-2">
+            <Link to="/forgot-password" className="text-xs font-semibold text-slate-500 hover:text-slate-800 transition-colors">
+              Mot de passe oublié ?
+            </Link>
+            <Link to="/signup" className="text-xs font-semibold text-emerald-600 hover:text-emerald-700 transition-colors">
+              Créer un compte
+            </Link>
+          </div>
 
           {/* Test accounts */}
           <div className="mt-8 p-4 bg-slate-50 border border-slate-100 rounded-2xl">

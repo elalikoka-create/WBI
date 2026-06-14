@@ -4,6 +4,7 @@ namespace Database\Seeders;
 use App\Models\User;
 use App\Models\Exercise;
 use App\Models\Supplement;
+use App\Models\GymLocation;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
 
@@ -78,5 +79,16 @@ class DatabaseSeeder extends Seeder {
                 'match_percentage' => $pct,
             ]);
         }
+
+        GymLocation::create([
+            'name'          => 'IronHub Tanger',
+            'address'       => '12 Rue Ibn Batouta, Tanger',
+            'city'          => 'Tanger',
+            'country'       => 'Maroc',
+            'latitude'      => 35.7667,
+            'longitude'     => -5.7999,
+            'phone'         => '+212 539 000 111',
+            'opening_hours' => '06:00 – 22:00 (7j/7)',
+        ]);
     }
 }

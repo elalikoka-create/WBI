@@ -4,6 +4,8 @@ import useAuthStore from '../store/authStore'
 
 import Landing       from '../pages/Landing'
 import Login         from '../pages/Login'
+import Signup        from '../pages/Signup'
+import ForgotPassword from '../pages/ForgotPassword'
 import MemberDashboard from '../pages/member/Dashboard'
 import Workouts       from '../pages/member/Workouts'
 import Exercises      from '../pages/member/Exercises'
@@ -15,6 +17,7 @@ import Members        from '../pages/admin/Members'
 import Payments       from '../pages/admin/Payments'
 import Attendance     from '../pages/admin/Attendance'
 import Analytics      from '../pages/admin/Analytics'
+import LocationSettings from '../pages/admin/LocationSettings'
 import Layout         from '../components/layout/Layout'
 
 function ProtectedRoute({ children }) {
@@ -36,6 +39,8 @@ export default function AppRouter() {
       <Routes>
         <Route path="/" element={<Landing />} />
         <Route path="/login" element={<Login />} />
+        <Route path="/signup" element={<Signup />} />
+        <Route path="/forgot-password" element={<ForgotPassword />} />
 
         {/* Member routes */}
         <Route path="/dashboard" element={
@@ -93,6 +98,11 @@ export default function AppRouter() {
         <Route path="/admin/analytics" element={
           <ProtectedRoute><AdminRoute>
             <Layout><Analytics /></Layout>
+          </AdminRoute></ProtectedRoute>
+        }/>
+        <Route path="/admin/location" element={
+          <ProtectedRoute><AdminRoute>
+            <Layout><LocationSettings /></Layout>
           </AdminRoute></ProtectedRoute>
         }/>
       </Routes>

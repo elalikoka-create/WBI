@@ -1,11 +1,7 @@
 import { useState, useEffect } from 'react'
 import toast from 'react-hot-toast'
 
-const DEFAULT_MEALS = [
-  { id: 1, name: 'Whey Protein shake', category: 'breakfast', cal: 140, protein: 30, carbs: 3, fat: 2 },
-  { id: 2, name: 'Flocons d\'avoine + Banane', category: 'breakfast', cal: 320, protein: 12, carbs: 55, fat: 5 },
-  { id: 3, name: 'Blanc de poulet + Riz Basmati', category: 'lunch', cal: 540, protein: 48, carbs: 65, fat: 8 },
-]
+const DEFAULT_MEALS = []
 
 export default function Nutrition() {
   // Calculator State
